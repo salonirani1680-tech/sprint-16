@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolishAI | AI Writing Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">✦ Polish<span>AI</span></div>
+
+        <p class="menu-title">WORKSPACE</p>
+        <button class="nav active" data-page="writer">✎ AI Writer</button>
+        <button class="nav" data-page="history">◷ History</button>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade">
+                <span>✦</span>
+                <h3>Write better.</h3>
+                <p>Make every word clear, powerful and meaningful.</p>
+            </div>
+            <button class="theme-btn" id="themeBtn">◐ Change Theme</button>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <span class="muted">Workspace /</span> AI Writer
+            </div>
+            <span class="online">● All systems ready</span>
+        </header>
+
+        <section id="writerPage">
+            <div class="hero">
+                <div>
+                    <span class="tag">✦ AI WRITING STUDIO</span>
+                    <h1>Words that work.<br><span>Writing that shines.</span></h1>
+                    <p>Transform your ordinary drafts into clear, polished and professional content.</p>
+                </div>
+                <div class="hero-icon">✧</div>
+            </div>
+
+            <div class="workspace">
+                <section class="editor panel">
+                    <div class="section-heading">
+                        <div>
+                            <small>STEP 01</small>
+                            <h2>Your Draft</h2>
+                        </div>
+                        <button class="clear-btn" id="clearBtn">Clear All ×</button>
+                    </div>
+
+                    <label for="inputText">ENTER YOUR TEXT</label>
+                    <textarea id="inputText" placeholder="Start writing or paste your content here..."></textarea>
+
+                    <div class="counter">
+                        <span id="wordCount">0 words</span>
+                        <span id="charCount">0 characters</span>
+                    </div>
+
+                    <div class="line"></div>
+
+                    <div class="section-heading">
+                        <div>
+                            <small>STEP 02</small>
+                            <h2>Choose Your Tool</h2>
+                        </div>
+                    </div>
+
+                    <div class="tools">
+                        <button class="tool selected" data-tool="improve">
+                            ✨ <span>Improve Writing</span>
+                        </button>
+                        <button class="tool" data-tool="grammar">
+                            ✓ <span>Fix Grammar</span>
+                        </button>
+                        <button class="tool" data-tool="summarize">
+                            ≡ <span>Summarize</span>
+                        </button>
+                        <button class="tool" data-tool="expand">
+                            ↗ <span>Expand Text</span>
+                        </button>
+                    </div>
+
+                    <div class="select-row">
+                        <div>
+                            <label for="tone">WRITING TONE</label>
+                            <select id="tone">
+                                <option value="professional">Professional</option>
+                                <option value="friendly">Friendly</option>
+                                <option value="formal">Formal</option>
+                                <option value="confident">Confident</option>
+                                <option value="simple">Simple</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="length">OUTPUT LENGTH</label>
+                            <select id="length">
+                                <option value="balanced">Balanced</option>
+                                <option value="concise">Concise</option>
+                                <option value="detailed">Detailed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="primary-btn" id="polishBtn">✦ Polish My Text →</button>
+                    <p class="note">Demo version · Text processing happens in your browser.</p>
+                </section>
+
+                <section class="result panel">
+                    <div class="section-heading">
+                        <div>
+                            <small>STEP 03</small>
+                            <h2>Polished Result</h2>
+                        </div>
+                        <span class="ready">● READY</span>
+                    </div>
+
+                    <div id="emptyState" class="empty">
+                        <div class="empty-icon">✧</div>
+                        <h3>Your polished text<br>will appear here.</h3>
+                        <p>Enter your draft, select a tool and click the polish button to get started.</p>
+                    </div>
+
+                    <div id="resultArea" class="hidden">
+                        <div class="result-info">
+                            <span id="resultType">IMPROVED TEXT</span>
+                            <span id="resultCount">0 words</span>
+                        </div>
+                        <div id="outputText" class="output"></div>
+                        <div class="result-buttons">
+                            <button id="copyBtn" class="copy-btn">▢ Copy Text</button>
+                            <button id="useBtn" class="use-btn">Use as Draft ↗</button>
+                        </div>
+                    </div>
+
+                    <div class="result-footer">✦ Good writing sounds like you, only clearer.</div>
+                </section>
+            </div>
+
+            <section class="recent">
+                <div class="recent-heading">
+                    <div>
+                        <h2>Recent Activity</h2>
+                        <p>Your latest writing sessions.</p>
+                    </div>
+                    <button id="historyLink">View History →</button>
+                </div>
+                <div id="recentList" class="recent-list">No activity yet.</div>
+            </section>
+        </section>
+
+        <section id="historyPage" class="hidden">
+            <div class="history-header">
+                <span class="tag">YOUR WORKSPACE</span>
+                <h1>Writing <span>History.</span></h1>
+                <p>All your previous writing sessions in one place.</p>
+            </div>
+            <div id="historyList" class="history-list">No saved history yet.</div>
+        </section>
+
+        <footer>POLISHAI · WRITE WITH CLARITY, EVERY DAY.</footer>
+    </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
